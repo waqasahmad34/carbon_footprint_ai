@@ -1,0 +1,14 @@
+[project]
+name = "carbon-footprint-ai"
+version = "1.0.0"
+description = "Measured carbon footprint of training and inference for three ML models"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "torch>=2.4",
+]
+

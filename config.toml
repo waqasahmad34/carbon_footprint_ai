@@ -1,0 +1,29 @@
+# All experimental settings live here so that the study can be repeated exactly.
+
+[experiment]
+repetitions = 5              # independent repeats, each with its own random seed
+base_seed = 42
+min_phase_seconds = 20       # each measured phase repeats its work until this long
+idle_seconds = 30            # idle power measured at the start of every repetition
+cooldown_seconds = 15        # pause between phases to limit thermal carry over
+sample_interval_ms = 200     # powermetrics sampling interval
+inference_batch_sizes = [1, 1000]
+
+[models]
+logreg_max_iter = 100
+forest_trees = 100
+cnn_epochs = 5
+cnn_batch_size = 128
+cnn_learning_rate = 0.001
+
+# Grid emission factors in kg CO2e per kWh of consumed (or generated) electricity.
+# Primary source: Turkish Ministry of Energy and Natural Resources (ETKB),
+# form ETKB-EVÇED-FRM-042, calculation year 2024, published 10.12.2026.
+[emission]
+primary = "tr_distribution_2024"
+
+[emission.factors]
+tr_distribution_2024 = 0.462    # consumption point, distribution grid (official)
+tr_transmission_2024 = 0.433    # consumption point, transmission grid (official)
+tr_generation_2024 = 0.427      # gross generation average (official)
+tr_distribution_2023 = 0.469    # previous year, kept for comparison (official)
